@@ -1,10 +1,11 @@
 import { Canvas, Picture, Skia } from '@shopify/react-native-skia';
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSharedValue } from 'react-native-reanimated';
 import { COLS, ROWS, TOWER, WAVE_COUNT } from '../game/config.ts';
 import { createGame, placeTower, sellTower, startWave, update, type Game } from '../game/engine.ts';
 import { cellIndex } from '../game/path.ts';
+import { Button } from './Button.tsx';
 import { drawGame } from './drawGame.ts';
 import { COLORS } from './theme.ts';
 
@@ -18,13 +19,14 @@ function record(game: Game, cell: number, selected: number | null) {
 }
 
 export function GameScreen() {
-  const game = useRef(createGame());
-  const [hud, setHud] = useState(() => readHud(game.current));
+  const [initial] = useState(createGame);
+  const game = useRef(initial);
+  const [hud, setHud] = useState(() => readHud(initial));
   const [cell, setCell] = useState(0);
   const [selected, setSelected] = useState<number | null>(null);
   const [speed, setSpeed] = useState(1);
   const [message, setMessage] = useState('Toque na grade para erguer torres e montar o labirinto.');
-  const picture = useSharedValue(record(game.current, 0, null));
+  const picture = useSharedValue(record(initial, 0, null));
 
   // Atualiza o placar só quando algum valor muda, para não re-renderizar a cada frame.
   const syncHud = useCallback(() => {
@@ -94,18 +96,20 @@ export function GameScreen() {
   return (
     <View style={styles.screen}>
       <View style={styles.row}>
-        <Stat label="CRÉDITOS" value={String(hud.credits)} color={COLORS.yellow} />
-        <Stat label="NÚCLEO" value={String(hud.lives)} color={COLORS.green} />
-        <Stat label="ONDA" value={`${hud.wave}/${WAVE_COUNT}`} color={COLORS.cyan} />
+        <Image source={require('../../assets/art/ronin.png')} style={styles.portrait} />
+        <Stat label="CRÉDITOS" value={String(hud.credits)} color={COLORS.straw} />
+        <Stat label="RONIN" value={String(hud.lives)} color={COLORS.visor} />
+        <Stat label="ONDA" value={`${hud.wave}/${WAVE_COUNT}`} color={COLORS.moon} />
       </View>
 
       <View
         style={styles.boardArea}
         onLayout={(e) => {
           const { width, height } = e.nativeEvent.layout;
-          setCell(Math.floor(Math.min(width / COLS, height / ROWS)));
+          setCell(Math.floor(Math.min((width - 6) / COLS, (height - 6) / ROWS)));
         }}
       >
+        <View style={styles.board}>
         <Pressable onPress={(e) => tapBoard(e.nativeEvent.locationX, e.nativeEvent.locationY)}>
           <View pointerEvents="none">
             <Canvas style={{ width: COLS * cell, height: ROWS * cell }}>
@@ -113,13 +117,14 @@ export function GameScreen() {
             </Canvas>
           </View>
         </Pressable>
+        </View>
       </View>
 
       <Text style={styles.message}>
         {hud.phase === 'won'
-          ? 'Invasão contida. Você venceu!'
+          ? 'A lua se põe e o ronin segue de pé. Vitória!'
           : hud.phase === 'lost'
-            ? 'O núcleo foi corrompido.'
+            ? 'As pragas corromperam o ronin.'
             : message}
       </Text>
 
@@ -127,7 +132,6 @@ export function GameScreen() {
         {selected !== null && !over && (
           <Button
             label={`Vender +${TOWER.refund}`}
-            color={COLORS.yellow}
             onPress={() => {
               sellTower(game.current, selected);
               setSelected(null);
@@ -135,13 +139,13 @@ export function GameScreen() {
             }}
           />
         )}
-        <Button label={`${speed}x`} color={COLORS.dim} onPress={() => setSpeed(speed === 1 ? 2 : 1)} />
+        <Button label={`${speed}x`} onPress={() => setSpeed(speed === 1 ? 2 : 1)} />
         <Button
           grow
+          primary
           label={
-            over ? 'Jogar de novo' : hud.phase === 'wave' ? 'Onda em andamento' : 'Iniciar onda'
+            over ? 'Jogar de novo' : hud.phase === 'wave' ? 'Em combate' : 'Iniciar onda'
           }
-          color={COLORS.cyan}
           disabled={hud.phase === 'wave'}
           onPress={mainAction}
         />
@@ -159,35 +163,24 @@ function Stat({ label, value, color }: { label: string; value: string; color: st
   );
 }
 
-type ButtonProps = {
-  label: string;
-  color: string;
-  onPress: () => void;
-  grow?: boolean;
-  disabled?: boolean;
-};
-
-function Button({ label, color, onPress, grow, disabled }: ButtonProps) {
-  return (
-    <Pressable
-      accessibilityRole="button"
-      disabled={disabled}
-      onPress={onPress}
-      style={[styles.button, { borderColor: color, flex: grow ? 1 : 0, opacity: disabled ? 0.4 : 1 }]}
-    >
-      <Text style={[styles.buttonText, { color }]}>{label}</Text>
-    </Pressable>
-  );
-}
-
 const styles = StyleSheet.create({
-  screen: { flex: 1, padding: 12, gap: 10 },
+  screen: { flex: 1, padding: 10, gap: 8 },
   row: { flexDirection: 'row', gap: 8 },
-  stat: { flex: 1, backgroundColor: COLORS.panel, borderRadius: 8, padding: 8, alignItems: 'center' },
-  statLabel: { color: COLORS.dim, fontSize: 11, letterSpacing: 1 },
-  statValue: { fontSize: 22, fontWeight: '700' },
+  portrait: { width: 58, height: 58, borderRadius: 10, borderWidth: 3, borderColor: COLORS.straw },
+  stat: {
+    flex: 1,
+    height: 58,
+    backgroundColor: COLORS.panel,
+    borderColor: COLORS.ink,
+    borderWidth: 3,
+    borderTopColor: COLORS.teal,
+    borderRadius: 10,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  statLabel: { color: COLORS.dim, fontSize: 10, letterSpacing: 1.5, fontWeight: '700' },
+  statValue: { fontSize: 20, fontWeight: '900' },
   boardArea: { flex: 1, alignItems: 'center', justifyContent: 'center' },
+  board: { borderWidth: 3, borderColor: COLORS.strawDark, borderRadius: 4 },
   message: { color: COLORS.dim, textAlign: 'center', minHeight: 36 },
-  button: { borderWidth: 2, borderRadius: 8, paddingVertical: 12, paddingHorizontal: 18, alignItems: 'center' },
-  buttonText: { fontSize: 16, fontWeight: '700' },
 });

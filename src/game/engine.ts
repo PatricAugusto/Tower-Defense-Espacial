@@ -16,6 +16,8 @@ export type Enemy = {
 };
 export type Tower = { x: number; y: number; cooldown: number; angle: number };
 export type Shot = { x: number; y: number; targetId: number };
+export type Effect = { x: number; y: number; age: number; kind: 'kill' | 'breach' };
+export const EFFECT_TIME = 0.5; // segundos
 export type Phase = 'build' | 'wave' | 'won' | 'lost';
 
 export type Game = {
@@ -27,6 +29,8 @@ export type Game = {
   enemies: Enemy[];
   shots: Shot[];
   dist: number[];
+  effects: Effect[];
+  time: number; // relógio das animações
   toSpawn: number;
   spawnTimer: number;
   nextId: number;
@@ -44,6 +48,8 @@ export function createGame(): Game {
     enemies: [],
     shots: [],
     dist: distanceField(new Set()),
+    effects: [],
+    time: 0,
     toSpawn: 0,
     spawnTimer: 0,
     nextId: 1,
@@ -92,6 +98,11 @@ export function startWave(game: Game) {
 }
 
 export function update(game: Game, dt: number) {
+  // Animações seguem correndo entre as ondas.
+  game.time += dt;
+  for (const effect of game.effects) effect.age += dt;
+  game.effects = game.effects.filter((effect) => effect.age < EFFECT_TIME);
+
   if (game.phase !== 'wave') return;
   spawn(game, dt);
   moveEnemies(game, dt);
@@ -146,6 +157,7 @@ function moveEnemies(game: Game, dt: number) {
       const next = nextStep(game.dist, e.x, e.y);
       if (!next) {
         game.lives = Math.max(0, game.lives - 1);
+        game.effects.push({ x: e.x, y: e.y, age: 0, kind: 'breach' });
         return false;
       }
       e.toX = next.x;
@@ -189,6 +201,7 @@ function moveShots(game: Game, dt: number) {
     target.hp -= TOWER.damage;
     if (target.hp <= 0) {
       game.credits += target.reward;
+      game.effects.push({ x: target.x, y: target.y, age: 0, kind: 'kill' });
       game.enemies = game.enemies.filter((e) => e !== target);
     }
     return false;
