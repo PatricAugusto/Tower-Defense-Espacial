@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "tower-tmp",
-    "slug": "tower-tmp",
+    "name": "Firewall TD",
+    "slug": "tower-defense",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
+    "userInterfaceStyle": "dark",
     "ios": {
       "supportsTablet": true
     },
