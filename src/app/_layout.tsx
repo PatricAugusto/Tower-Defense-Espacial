@@ -1,6 +1,6 @@
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { COLORS } from '../ui/theme.ts';
+import { COLORS } from '../presentation/theme.ts';
 
 export default function RootLayout() {
   return (

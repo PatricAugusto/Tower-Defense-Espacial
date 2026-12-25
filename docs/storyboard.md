@@ -1,6 +1,6 @@
 # Firewall: storyboard e plano de campanha
 
-Status: Ato I jogável. Atos II e III planejados. Ainda não feitos do plano geral: melhorias compradas com luas, níveis de torre e números de dano.
+Status: Ato I jogável. Atos II e III planejados. Melhorias compradas com luas: feitas. Ainda não feitos do plano geral: níveis visíveis das torres e números de dano.
 
 ## A história em uma frase
 
@@ -77,4 +77,4 @@ Para manter o traço da arte original, gere as imagens na mesma ferramenta, usan
 | `assets/story/f2-1.png` | Pequeno drone-lanterna preso em cabos vermelhos |
 | `assets/story/f3-1.png` | Carcaça gigante erguida por fios que vêm do céu |
 
-Hoje o jogo usa quadros desenhados em código (`src/ui/art/scenes.ts`). Quando as imagens existirem, elas precisam ser ligadas a cada quadro no código.
+Hoje o jogo usa quadros desenhados em código (`src/presentation/screens/story/scenes.ts`). Quando as imagens existirem, elas precisam ser ligadas a cada quadro no código.

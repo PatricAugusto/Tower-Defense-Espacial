@@ -12,19 +12,32 @@ npm run typecheck
 npx expo lint
 ```
 
+## Arquitetura
+
+```
+src/
+  app/             rotas do Expo Router (só ligam a URL a uma tela)
+  presentation/    telas, componentes e desenho com Skia
+  application/     casos de uso do perfil (vencer fase, comprar melhoria)
+  domain/          regras do jogo em TypeScript puro
+  infrastructure/  armazenamento no aparelho
+  composition.ts   liga os casos de uso ao armazenamento
+```
+
+As dependências apontam para dentro: `presentation → application → domain`. A camada `infrastructure` implementa as interfaces de `application/ports`. O `npx expo lint` acusa importações na direção errada.
+
 ## Onde mexer
 
-| Arquivo | Conteúdo |
+| Para mudar | Arquivo |
 |---|---|
-| `src/game/config.ts` | Tamanho do mapa, torres e inimigos |
-| `src/game/levels.ts` | Fases: obstáculos, ondas e créditos |
-| `src/story.ts` | Textos da história e falas do Lume |
-| `src/progress.ts` | Progresso salvo no aparelho |
-| `docs/storyboard.md` | Plano da campanha |
-| `src/game/engine.ts` | Regras do jogo (TypeScript puro) |
-| `src/game/path.ts` | Cálculo da rota pelo labirinto |
-| `src/ui/drawGame.ts` | Desenho de cada quadro com Skia |
-| `src/ui/art/` | Figuras (torres, pragas, ronin, portal) e cenário |
-| `src/ui/theme.ts` | Paleta tirada de `assets/art/ronin.png` |
-| `src/app/` | Telas (Expo Router): abertura e jogo |
-| `src/ui/GameScreen.tsx` | Tela, placar e toques |
+| Tamanho do mapa | `src/domain/game/board.ts` |
+| Torres e inimigos | `src/domain/game/towers.ts`, `enemies.ts` |
+| Fases: obstáculos, ondas e créditos | `src/domain/campaign/levels.ts` |
+| Luas e desbloqueio | `src/domain/campaign/progress.ts` |
+| Melhorias compradas com luas | `src/domain/upgrades/catalog.ts` |
+| Textos da história e falas do Lume | `src/domain/story/script.ts` |
+| Regras de construção, movimento e combate | `src/domain/game/` |
+| Desenho da partida | `src/presentation/screens/battle/render/` |
+| Figuras (torres, pragas, ronin) | `src/presentation/skia/sprites.ts` |
+| Paleta | `src/presentation/theme.ts` |
+| Plano da campanha | `docs/storyboard.md` |
