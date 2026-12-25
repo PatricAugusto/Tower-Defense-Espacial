@@ -47,7 +47,7 @@ export default function TitleScreen() {
       </View>
       <View style={styles.footer}>
         <Text style={styles.story}>As pragas vêm pelo cabo. Erga o labirinto e proteja o ronin.</Text>
-        <Button label="INICIAR VIGÍLIA" onPress={() => router.push('/game')} primary />
+        <Button label="INICIAR VIGÍLIA" onPress={() => router.push('/map')} primary />
       </View>
     </SafeAreaView>
   );

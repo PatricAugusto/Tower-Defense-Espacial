@@ -1,5 +1,5 @@
 import { COLORS as C } from '../theme.ts';
-import { curve, disc, fill, inked, line, polygon, sprite } from './kit.ts';
+import { curve, disc, fill, inked, line, path, polygon, sprite } from './kit.ts';
 
 /** Base fixa da torre: placa de circuito esverdeada. */
 export const towerBase = sprite((c) => {
@@ -78,4 +78,62 @@ export const gate = sprite((c) => {
   disc(c, 0, 0, 34, C.cableDark, 5);
   disc(c, 0, 0, 22, C.ink, 3);
   c.drawCircle(0, 0, 9, fill(C.danger));
+});
+
+/** Teia: carretel enfaixado que cospe fios pegajosos. */
+export const teiaHead = sprite((c) => {
+  for (const [x, y] of polygon(8, 34)) c.drawLine(0, 0, x, y, line(C.bandage, 2.5));
+  for (const r of [18, 29]) c.drawPath(path(polygon(8, r)), line(C.bandage, 2));
+  disc(c, 0, 0, 14, C.teal, 4);
+  disc(c, 0, 0, 7, C.bandage, 2);
+  inked(c, [[10, -6], [34, -4], [34, 4], [10, 6]], C.navy, 3);
+});
+
+/** Vespa: corpo fino e listrado; as asas são desenhadas à parte. */
+export const vespaBody = sprite((c) => {
+  inked(c, [[-34, 0], [-16, -13], [2, -7], [2, 7], [-16, 13]], C.straw);
+  c.drawLine(-22, -9, -20, 9, line(C.ink, 5));
+  c.drawLine(-10, -10, -9, 10, line(C.ink, 5));
+  inked(c, [[-34, 0], [-46, -2], [-46, 2]], C.cable, 2.5);
+  disc(c, 12, 0, 12, C.cableDark);
+  c.drawCircle(17, -5, 4, fill(C.danger));
+  c.drawCircle(17, 5, 4, fill(C.danger));
+});
+
+/** A Carcaça: chefe do primeiro ato, feito de sucata amarrada. */
+export const carcacaBody = sprite((c) => {
+  disc(c, 0, 0, 40, C.cableDark, 6);
+  inked(c, [[-44, -18], [-12, -44], [10, -30], [-22, -6]], C.tealDark);
+  inked(c, [[14, -40], [44, -14], [28, 4], [6, -16]], C.navy);
+  inked(c, [[-42, 8], [-12, 16], [-18, 44], [-38, 32]], C.navy);
+  inked(c, [[10, 18], [42, 12], [32, 38], [8, 44]], C.tealDark);
+  c.drawPath(curve(-38, -20, [0, 4, 34, -24], [20, 12, 36, 28]), line(C.cable, 6));
+  c.drawPath(curve(-34, 30, [-6, -10, 8, -40], [30, -8, 40, -20]), line(C.cable, 5));
+  inked(c, [[-20, -8], [20, -14], [22, 10], [-18, 12]], C.bandage, 3);
+  disc(c, 2, 0, 12, C.ink, 3);
+  c.drawCircle(2, 0, 8, fill(C.danger));
+  c.drawCircle(5, -3, 2.5, fill(C.moon));
+});
+
+/** Monte de sucata que ocupa uma célula. */
+export const scrap = sprite((c) => {
+  c.drawCircle(3, 8, 40, fill(C.ink, 0.45));
+  inked(c, [[-42, 30], [-30, -8], [-6, 4], [4, 34]], C.tealDark);
+  inked(c, [[-8, 36], [2, -26], [28, -34], [40, 30]], C.navy);
+  inked(c, [[-20, 34], [-12, 10], [30, 4], [42, 36]], C.strawDark);
+  c.drawLine(10, -18, 26, -40, line(C.ink, 7));
+  c.drawLine(10, -18, 26, -40, line(C.bandageDark, 3.5));
+  c.drawPath(curve(-34, 8, [-10, -30, 14, -4], [34, 18, 38, -6]), line(C.cable, 4));
+  disc(c, 16, -8, 6, C.visor, 2.5);
+});
+
+/** Lume, o drone-lanterna. */
+export const lume = sprite((c) => {
+  c.drawCircle(0, 0, 44, fill(C.moon, 0.18));
+  inked(c, [[-18, -22], [18, -22], [24, 16], [-24, 16]], C.straw, 4);
+  inked(c, [[-24, -22], [0, -38], [24, -22]], C.tealDark, 4);
+  inked(c, [[-20, 16], [20, 16], [12, 30], [-12, 30]], C.tealDark, 4);
+  disc(c, 0, -3, 13, C.moon, 3);
+  c.drawCircle(-4, -4, 3, fill(C.ink));
+  c.drawCircle(6, -4, 3, fill(C.ink));
 });

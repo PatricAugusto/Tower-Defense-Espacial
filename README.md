@@ -16,7 +16,11 @@ npx expo lint
 
 | Arquivo | Conteúdo |
 |---|---|
-| `src/game/config.ts` | Tamanho do mapa, custos, dano e ondas |
+| `src/game/config.ts` | Tamanho do mapa, torres e inimigos |
+| `src/game/levels.ts` | Fases: obstáculos, ondas e créditos |
+| `src/story.ts` | Textos da história e falas do Lume |
+| `src/progress.ts` | Progresso salvo no aparelho |
+| `docs/storyboard.md` | Plano da campanha |
 | `src/game/engine.ts` | Regras do jogo (TypeScript puro) |
 | `src/game/path.ts` | Cálculo da rota pelo labirinto |
 | `src/ui/drawGame.ts` | Desenho de cada quadro com Skia |
