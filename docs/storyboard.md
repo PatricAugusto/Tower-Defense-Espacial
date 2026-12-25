@@ -1,6 +1,6 @@
 # Firewall: storyboard e plano de campanha
 
-Status: Ato I jogável. Atos II e III planejados. Melhorias compradas com luas: feitas. Ainda não feitos do plano geral: níveis visíveis das torres e números de dano.
+Status: Atos I e II jogáveis. Ato III planejado. Melhorias compradas com luas: feitas. Ainda não feitos do plano geral: níveis visíveis das torres e números de dano.
 
 ## A história em uma frase
 
@@ -62,7 +62,7 @@ Kiro, um ronin remendado que não lembra quem o construiu, sobe os cabos até a 
 ## Ordem de construção
 
 1. **Fatia jogável do Ato I:** mapa de fases, quadros de história, fases 1 a 3, torre Teia, Vespa, chefe Carcaça, luas e progresso salvo.
-2. **Ato II**, ajustado pelo que aprendermos jogando o Ato I.
+2. **Ato II** (feito), a ajustar conforme for jogado.
 3. **Ato III** e os dois finais.
 
 ## Ilustrações dos quadros

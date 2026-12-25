@@ -15,6 +15,8 @@ export const COLORS = {
   bandage: '#ddd8c6',
   bandageDark: '#a5a292',
   visor: '#7dff3c',
+  neon: '#ff4fa0',
+  bronze: '#b9783f',
   danger: '#ff5a3c',
   text: '#f1ecd2',
   dim: '#8fb3a0',

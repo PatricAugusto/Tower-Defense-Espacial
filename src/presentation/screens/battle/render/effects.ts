@@ -37,6 +37,16 @@ export function drawEffects(canvas: SkCanvas, game: Game, cell: number) {
       }
       continue;
     }
+    if (effect.kind === 'toll' || effect.kind === 'jam') {
+      // ondas concêntricas do tamanho do alcance
+      const color = effect.kind === 'toll' ? C.moon : C.neon;
+      const reach = (effect.radius ?? 1) * cell;
+      for (const lag of [0, 0.25, 0.5]) {
+        const wave = k - lag;
+        if (wave > 0) canvas.drawCircle(x, y, reach * Math.min(1, wave * 1.6), line(color, 3, fade(1 - k)));
+      }
+      continue;
+    }
     const color = effect.kind === 'kill' ? C.visor : C.danger;
     const reach = effect.kind === 'kill' ? 0.5 : effect.kind === 'boss' ? 3 : 1.4;
     canvas.drawCircle(x, y, cell * (0.2 + k * reach), line(color, effect.kind === 'boss' ? 6 : 3, fade(1 - k)));

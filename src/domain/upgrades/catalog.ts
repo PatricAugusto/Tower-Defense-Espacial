@@ -1,6 +1,6 @@
 import type { Loadout, TowerKind, TowerSpec } from '../game/towers.ts';
 
-export type UpgradeId = 'lamina' | 'aba' | 'fio' | 'reserva';
+export type UpgradeId = 'lamina' | 'aba' | 'fio' | 'bronze' | 'reserva';
 
 export type Upgrade = {
   id: UpgradeId;
@@ -41,6 +41,13 @@ export const UPGRADES: Upgrade[] = [
       tune(loadout, 'teia', (s) => ({
         slow: s.slow && { factor: s.slow.factor - 0.05 * rank, seconds: s.slow.seconds + 0.6 * rank },
       })),
+  },
+  {
+    id: 'bronze',
+    name: 'Bronze antigo',
+    description: 'Sino causa +25% de dano por nível.',
+    costs: [1, 2],
+    apply: (loadout, rank) => tune(loadout, 'sino', (s) => ({ damage: s.damage * (1 + 0.25 * rank) })),
   },
   {
     id: 'reserva',

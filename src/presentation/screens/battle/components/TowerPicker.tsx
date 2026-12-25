@@ -26,7 +26,7 @@ export function TowerPicker({ options, specs, chosen, credits, onChoose }: Props
 }
 
 const styles = StyleSheet.create({
-  tower: { flex: 1, flexDirection: 'row', justifyContent: 'space-between', backgroundColor: COLORS.panel, borderWidth: 3, borderColor: COLORS.ink, borderRadius: 10, padding: 10 },
+  tower: { flex: 1, alignItems: 'center', backgroundColor: COLORS.panel, borderWidth: 3, borderColor: COLORS.ink, borderRadius: 10, paddingVertical: 6 },
   active: { borderColor: COLORS.moon, backgroundColor: COLORS.tealDark },
   name: { color: COLORS.text, fontWeight: '900' },
   cost: { color: COLORS.straw, fontWeight: '900' },

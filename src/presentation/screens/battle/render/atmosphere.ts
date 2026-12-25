@@ -1,12 +1,25 @@
 import { Skia, type SkCanvas } from '@shopify/react-native-skia';
 import { COLS, ROWS } from '../../../../domain/game/board.ts';
-import { fade, fill } from '../../../skia/kit.ts';
+import { fade, fill, line } from '../../../skia/kit.ts';
 import { COLORS as C } from '../../../theme.ts';
 
-/** Névoa baixa e vaga-lumes do pântano, sempre em movimento. */
-export function drawAtmosphere(canvas: SkCanvas, cell: number, t: number) {
+/** Chuva de estática da cidade. */
+function drawRain(canvas: SkCanvas, cell: number, t: number, w: number, h: number) {
+  for (let i = 0; i < 70; i++) {
+    const x = (i * 137.5 + t * 40) % w;
+    const y = (i * 211 + t * (260 + (i % 4) * 60)) % h;
+    canvas.drawLine(x, y, x - cell * 0.05, y - cell * 0.32, line(i % 9 ? '#8fb4e0' : C.neon, 1.2, 0.35));
+  }
+}
+
+/** O clima de cada ato: névoa e vaga-lumes no pântano, chuva na cidade. */
+export function drawAtmosphere(canvas: SkCanvas, act: 1 | 2, cell: number, t: number) {
   const w = COLS * cell;
   const h = ROWS * cell;
+  if (act === 2) {
+    drawRain(canvas, cell, t, w, h);
+    return;
+  }
   for (let i = 0; i < 5; i++) {
     const x = ((t * (8 + i * 3) + i * 173) % (w + cell * 6)) - cell * 3;
     const y = h * (0.15 + i * 0.19);

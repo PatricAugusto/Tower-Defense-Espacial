@@ -39,5 +39,6 @@ As dependências apontam para dentro: `presentation → application → domain`.
 | Regras de construção, movimento e combate | `src/domain/game/` |
 | Desenho da partida | `src/presentation/screens/battle/render/` |
 | Figuras (torres, pragas, ronin) | `src/presentation/skia/sprites.ts` |
+| Obstáculos de cada ato | `src/presentation/skia/obstacles.ts` |
 | Paleta | `src/presentation/theme.ts` |
 | Plano da campanha | `docs/storyboard.md` |

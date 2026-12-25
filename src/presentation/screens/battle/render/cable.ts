@@ -1,15 +1,18 @@
 import type { SkCanvas } from '@shopify/react-native-skia';
-import { SPAWN } from '../../../../domain/game/board.ts';
 import { nextStep } from '../../../../domain/game/path.ts';
 import type { Game } from '../../../../domain/game/state.ts';
 import { fill, line, path, type Points } from '../../../skia/kit.ts';
 import { COLORS as C } from '../../../theme.ts';
 import { centerOf } from './layout.ts';
 
-/** A rota vira um cabo vermelho, com pulsos correndo rumo ao núcleo. */
+/** Cada rota vira um cabo vermelho, com pulsos correndo rumo ao núcleo. */
 export function drawCable(canvas: SkCanvas, game: Game, cell: number) {
-  const points: Points = [[centerOf(SPAWN.x, cell), centerOf(SPAWN.y, cell)]];
-  let at: { x: number; y: number } = SPAWN;
+  for (const gate of game.spawns) drawRoute(canvas, game, cell, gate);
+}
+
+function drawRoute(canvas: SkCanvas, game: Game, cell: number, from: { x: number; y: number }) {
+  const points: Points = [[centerOf(from.x, cell), centerOf(from.y, cell)]];
+  let at = from;
   for (let next = nextStep(game.dist, at.x, at.y); next; next = nextStep(game.dist, at.x, at.y)) {
     points.push([centerOf(next.x, cell), centerOf(next.y, cell)]);
     at = next;

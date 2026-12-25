@@ -1,7 +1,7 @@
 import { fireTowers, moveShots } from './combat.ts';
 import { moveEnemies } from './movement.ts';
 import { EFFECT_TIME, type Game } from './state.ts';
-import { spawn, summon } from './waves.ts';
+import { jam, spawn, summon } from './waves.ts';
 
 /** Avança a partida em um passo de tempo. */
 export function update(game: Game, dt: number) {
@@ -13,6 +13,7 @@ export function update(game: Game, dt: number) {
   if (game.phase !== 'wave') return;
   spawn(game, dt);
   summon(game, dt);
+  jam(game, dt);
   moveEnemies(game, dt);
   fireTowers(game, dt);
   moveShots(game, dt);
@@ -22,6 +23,7 @@ export function update(game: Game, dt: number) {
   } else if (game.queue.length === 0 && game.enemies.length === 0) {
     game.credits += game.level.waveBonus;
     game.shots = [];
+    for (const tower of game.towers.values()) tower.jammedFor = 0;
     game.phase = game.wave >= game.level.waves.length ? 'won' : 'build';
   }
 }

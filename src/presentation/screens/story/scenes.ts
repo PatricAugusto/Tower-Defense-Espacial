@@ -2,7 +2,8 @@ import { Skia, TileMode, type SkCanvas } from '@shopify/react-native-skia';
 import type { Scene } from '../../../domain/story/script.ts';
 import { COLORS as C } from '../../theme.ts';
 import { curve, fill, inked, line, path, polygon, sprite } from '../../skia/kit.ts';
-import { carcacaBody, lume, ronin, scrap, virusBody } from '../../skia/sprites.ts';
+import { OBSTACLES } from '../../skia/obstacles.ts';
+import { carcacaBody, lume, reflexo, ronin, towerHat, virusBody } from '../../skia/sprites.ts';
 
 /** Os quadros são desenhados numa folha de 360x480. */
 export const SCENE_W = 360;
@@ -50,7 +51,9 @@ const draw: Record<Scene, (c: SkCanvas) => void> = {
     c.drawRect(Skia.XYWHRect(-8, -25, 58, 24), fill(C.ink));
     c.restore();
     hills(c, 400, C.bg);
-    for (const [x, y, s] of [[60, 390, 1.5], [300, 410, 1.8], [190, 440, 1.3], [110, 455, 1]]) place(c, scrap, x, y, s);
+    [[60, 390, 1.5], [300, 410, 1.8], [190, 440, 1.3], [110, 455, 1]].forEach(([x, y, s], i) =>
+      place(c, OBSTACLES[1][i % OBSTACLES[1].length], x, y, s),
+    );
   },
   visor: (c) => {
     sky(c, '#1f4a35', C.ink, 240);
@@ -86,7 +89,7 @@ const draw: Record<Scene, (c: SkCanvas) => void> = {
     for (const x of [70, 130, 180, 235, 300]) c.drawLine(x, 0, 180 + (x - 180) * 0.45, 220, line(C.cable, 3));
     place(c, carcacaBody, 180, 260, 3, -6);
     hills(c, 390, C.bg);
-    place(c, ronin, 75, 432, 0.9);
+    place(c, ronin, 75, 408, 0.9);
   },
   fios: (c) => {
     sky(c, '#2b4a5c', '#050d14', 130);
@@ -102,6 +105,45 @@ const draw: Record<Scene, (c: SkCanvas) => void> = {
     }
     inked(c, [[0, 420], [40, 420], [40, 370], [95, 370], [95, 405], [150, 405], [150, 350], [195, 350], [195, 415], [255, 415], [255, 365], [310, 365], [310, 400], [360, 400], [360, 480], [0, 480]], C.ink);
     for (const [x, y] of [[60, 390], [72, 410], [168, 372], [280, 385], [325, 425]]) c.drawRect(Skia.XYWHRect(x, y, 6, 8), fill(C.moon, 0.8));
+  },
+  cidade: (c) => {
+    sky(c, '#244e6e', '#060a16', 130);
+    moon(c, 270, 90, 40);
+    for (let i = 0; i < 6; i++) {
+      const x = i * 62 - 6;
+      const top = 190 + ((i * 7) % 5) * 26;
+      inked(c, [[x, top], [x + 56, top - 8], [x + 56, 480], [x, 480]], i % 2 ? '#0b1022' : '#131a33');
+      for (let k = 0; k < 6; k++) c.drawRect(Skia.XYWHRect(x + 12 + (k % 2) * 24, top + 20 + k * 30, 7, 10), fill((i + k) % 4 ? C.moon : C.neon, 0.75));
+    }
+    for (const y of [230, 300, 380]) c.drawPath(curve(0, y, [180, y + 60, 360, y - 20]), line(C.cable, 4));
+    for (let i = 0; i < 90; i++) {
+      const x = (i * 137.5) % 360;
+      const y = (i * 211) % 480;
+      c.drawLine(x, y, x - 3, y - 16, line('#8fb4e0', 1.5, 0.4));
+    }
+    place(c, ronin, 90, 415, 0.8);
+  },
+  desenho: (c) => {
+    sky(c, '#3a3550', '#0a0a14', 240);
+    // parede com o papel antigo
+    inked(c, [[50, 70], [312, 60], [318, 400], [44, 412]], C.bandage, 5);
+    place(c, towerHat, 180, 210, 3.4, -6);
+    for (const y of [330, 348, 366]) c.drawLine(90, y, 240 - (y % 40), y - 3, line(C.bandageDark, 3));
+    // a assinatura: T.
+    c.drawPath(curve(248, 356, [270, 350, 292, 356]), line(C.cableDark, 6));
+    c.drawPath(curve(272, 354, [268, 376, 262, 390]), line(C.cableDark, 6));
+    c.drawCircle(292, 388, 4, fill(C.cableDark));
+    place(c, lume, 300, 90, 1.4, 12);
+  },
+  reflexo: (c) => {
+    sky(c, '#3b1f46', '#07060f', 150);
+    moon(c, 180, 150, 95);
+    for (const x of [90, 140, 180, 220, 270]) c.drawLine(x, 0, 180 + (x - 180) * 0.4, 230, line(C.neon, 2));
+    place(c, reflexo, 180, 280, 2.6);
+    // a ponte
+    inked(c, [[0, 390], [360, 390], [360, 480], [0, 480]], '#0b1022');
+    for (let x = 20; x < 360; x += 55) c.drawLine(x, 390, x + 25, 480, line(C.ink, 5));
+    place(c, ronin, 70, 405, 0.9);
   },
 };
 

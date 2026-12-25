@@ -1,4 +1,4 @@
-import { CORE, SPAWN } from './board.ts';
+import { CORE } from './board.ts';
 import { cellIndex, distanceField } from './path.ts';
 import { isOver, type Game } from './state.ts';
 import { REFUND_RATE, type TowerKind, type TowerSpec } from './towers.ts';
@@ -20,7 +20,7 @@ export function placeTower(
   if (isOver(game)) return 'fim';
   const key = cellIndex(x, y);
   const { cost } = game.loadout.towers[kind];
-  const reserved = (x === SPAWN.x && y === SPAWN.y) || (x === CORE.x && y === CORE.y);
+  const reserved = game.spawns.some((s) => s.x === x && s.y === y) || (x === CORE.x && y === CORE.y);
   const hasEnemy = game.enemies.some(
     (e) => (e.fromX === x && e.fromY === y) || (e.toX === x && e.toY === y),
   );
@@ -29,12 +29,12 @@ export function placeTower(
 
   // O labirinto nunca pode fechar a passagem até o núcleo.
   const dist = distanceField(blockedCells(game, [key]));
-  const trapped = [SPAWN, ...game.enemies.map((e) => ({ x: e.toX, y: e.toY }))].some(
+  const trapped = [...game.spawns, ...game.enemies.map((e) => ({ x: e.toX, y: e.toY }))].some(
     (c) => dist[cellIndex(c.x, c.y)] === Infinity,
   );
   if (trapped) return 'bloqueia';
 
-  game.towers.set(key, { kind, x, y, cooldown: 0, angle: -Math.PI / 2 });
+  game.towers.set(key, { kind, x, y, cooldown: 0, angle: -Math.PI / 2, jammedFor: 0 });
   game.credits -= cost;
   game.dist = dist;
   return null;

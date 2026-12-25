@@ -12,7 +12,7 @@ import { useProfile } from '../../hooks/useProfile.ts';
 import { COLORS } from '../../theme.ts';
 import { drawMap, spot } from './mapArt.ts';
 
-const SOON = ['Chuva de estática', 'Duas portas', 'A marionete', 'Subida', 'A Tecelã'];
+const SOON = ['Subida', 'A Tecelã'];
 const NODES = [...LEVELS.map((level) => level.name), ...SOON];
 
 export function MapScreen() {

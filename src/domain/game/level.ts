@@ -10,6 +10,8 @@ export type Group = {
 
 export type Level = {
   id: number;
+  /** Ato da campanha: define o cenário. */
+  act: 1 | 2;
   name: string;
   credits: number;
   towers: TowerKind[];
@@ -17,4 +19,6 @@ export type Level = {
   obstacles: [number, number][];
   waves: Group[][];
   waveBonus: number;
+  /** Entradas dos inimigos; sem isto, há uma só, no topo. */
+  spawns?: { x: number; y: number }[];
 };

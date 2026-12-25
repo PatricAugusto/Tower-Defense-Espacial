@@ -3,7 +3,7 @@ import { COLS } from '../../../../domain/game/board.ts';
 import { ENEMIES } from '../../../../domain/game/enemies.ts';
 import type { Enemy, Game } from '../../../../domain/game/state.ts';
 import { fill, line, path, polygon } from '../../../skia/kit.ts';
-import { carcacaBody, vespaBody, virusBody } from '../../../skia/sprites.ts';
+import { carcacaBody, casuloBody, reflexo, vespaBody, virusBody } from '../../../skia/sprites.ts';
 import { COLORS as C } from '../../../theme.ts';
 import { centerOf, degrees, stamp } from './layout.ts';
 
@@ -38,6 +38,8 @@ function drawEnemy(canvas: SkCanvas, e: Enemy, cell: number, t: number) {
       canvas.drawPath(wing, line(C.ink, 2.5));
     }
     canvas.drawPicture(vespaBody);
+  } else if (e.kind === 'casulo') {
+    canvas.drawPicture(casuloBody);
   } else {
     for (let i = 0; i < 6; i++) {
       const side = i < 3 ? -1 : 1;
@@ -57,13 +59,17 @@ function drawEnemy(canvas: SkCanvas, e: Enemy, cell: number, t: number) {
 function drawBoss(canvas: SkCanvas, e: Enemy, cell: number, t: number) {
   const x = centerOf(e.x, cell);
   const y = centerOf(e.y, cell);
-  // fios que descem do céu e movem a carcaça
+  // fios que descem do céu e movem o chefe
+  const mirror = e.kind === 'reflexo';
+  const thread = mirror ? C.neon : C.cable;
   for (const dx of [-0.6, 0, 0.6]) {
     const sway = Math.sin(t * 2 + dx * 5) * cell * 0.15;
-    canvas.drawLine(x + dx * cell * 2.4 + sway, 0, x + dx * cell * 0.5, y - cell * 0.4, line(C.cable, 2.5, 0.8));
+    canvas.drawLine(x + dx * cell * 2.4 + sway, 0, x + dx * cell * 0.5, y - cell * 0.4, line(thread, 2.5, 0.8));
   }
-  canvas.drawCircle(x, y, cell * (0.95 + Math.sin(t * 4) * 0.08), fill(C.danger, 0.16));
-  stamp(canvas, carcacaBody, x, y + Math.sin(t * 5) * cell * 0.05, (cell / 100) * 1.6, Math.sin(t * 2.5) * 6);
+  canvas.drawCircle(x, y, cell * (0.95 + Math.sin(t * 4) * 0.08), fill(mirror ? C.neon : C.danger, 0.16));
+  const bob = Math.sin(t * 5) * cell * 0.05;
+  const sway = Math.sin(t * 2.5) * (mirror ? 3 : 6);
+  stamp(canvas, mirror ? reflexo : carcacaBody, x, y + bob, (cell / 100) * (mirror ? 1.45 : 1.6), sway);
   if (e.slowFor > 0) webbed(canvas, x, y, cell * 0.7);
   // barra do chefe no topo da tela
   healthBar(canvas, (COLS * cell) / 2, cell * 0.12, cell * 6, e.hp / e.maxHp, C.danger);

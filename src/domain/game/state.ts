@@ -1,4 +1,4 @@
-import { START_LIVES } from './board.ts';
+import { SPAWN, START_LIVES } from './board.ts';
 import type { EnemyKind } from './enemies.ts';
 import type { Level } from './level.ts';
 import { cellIndex, distanceField } from './path.ts';
@@ -18,10 +18,17 @@ export type Enemy = {
   slowFor: number; // segundos de lentidão restantes
   slowFactor: number;
   summonIn: number;
+  jamIn: number;
 };
-export type Tower = { kind: TowerKind; x: number; y: number; cooldown: number; angle: number };
+export type Tower = { kind: TowerKind; x: number; y: number; cooldown: number; angle: number; jammedFor: number };
 export type Shot = { x: number; y: number; targetId: number; kind: TowerKind };
-export type Effect = { x: number; y: number; age: number; kind: 'hit' | 'kill' | 'breach' | 'boss' };
+export type Effect = {
+  x: number;
+  y: number;
+  age: number;
+  kind: 'hit' | 'kill' | 'breach' | 'boss' | 'toll' | 'jam';
+  radius?: number; // em células, para os pulsos
+};
 export const EFFECT_TIME = 0.5; // segundos
 export type Phase = 'build' | 'wave' | 'won' | 'lost';
 
@@ -33,13 +40,14 @@ export type Game = {
   lives: number;
   wave: number; // ondas já iniciadas
   obstacles: Set<number>;
+  spawns: { x: number; y: number }[];
   towers: Map<number, Tower>;
   enemies: Enemy[];
   shots: Shot[];
   effects: Effect[];
   time: number; // relógio das animações
   dist: number[];
-  queue: { kind: EnemyKind; toughness: number; interval: number }[];
+  queue: { kind: EnemyKind; toughness: number; interval: number; gate: number }[];
   spawnTimer: number;
   nextId: number;
   /** Tipos de inimigo que já apareceram, na ordem. */
@@ -56,6 +64,7 @@ export function createGame(level: Level, loadout: Loadout = BASE_LOADOUT): Game 
     lives: START_LIVES,
     wave: 0,
     obstacles,
+    spawns: level.spawns ?? [SPAWN],
     towers: new Map(),
     enemies: [],
     shots: [],

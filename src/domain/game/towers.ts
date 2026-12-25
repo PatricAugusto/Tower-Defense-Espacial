@@ -1,4 +1,4 @@
-export type TowerKind = 'kasa' | 'teia';
+export type TowerKind = 'kasa' | 'teia' | 'sino';
 
 export type TowerSpec = {
   name: string;
@@ -8,6 +8,8 @@ export type TowerSpec = {
   damage: number;
   shotSpeed: number; // células por segundo
   slow?: { factor: number; seconds: number };
+  /** Fere todos ao alcance de uma vez, atravessando a blindagem. */
+  pulse?: boolean;
 };
 
 export const TOWERS: Record<TowerKind, TowerSpec> = {
@@ -21,6 +23,7 @@ export const TOWERS: Record<TowerKind, TowerSpec> = {
     shotSpeed: 8,
     slow: { factor: 0.5, seconds: 1.6 },
   },
+  sino: { name: 'Sino', cost: 40, range: 1.6, cooldown: 1.2, damage: 13, shotSpeed: 0, pulse: true },
 };
 
 /** Fração do custo devolvida ao vender. */
